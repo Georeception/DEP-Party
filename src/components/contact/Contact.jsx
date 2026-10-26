@@ -70,11 +70,11 @@ const Contact = () => {
                     <Stack spacing={0.5}>
                       <Typography
                         component="a"
-                        href="mailto:executive.director@dep-party.com"
+                        href="mailto:"
                         variant="body2"
                         sx={{ fontSize: '0.95rem', color: 'inherit', textDecoration: 'none' }}
                       >
-                        executive.director@dep-party.com
+                        
                       </Typography>
                       <Typography
                         component="a"
