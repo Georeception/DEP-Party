@@ -111,8 +111,8 @@ const Footer = () => {
               Party Headquarters
             </Typography>
             <Stack spacing={0.5} sx={{ mb: 1 }}>
-              <Link href="mailto:executive.director@dep-party.com" color="inherit" underline="hover">
-                executive.director@dep-party.com
+              <Link href="mailto:" color="inherit" underline="hover">
+                
               </Link>
               <Link href="mailto:info@dep-party.com" color="inherit" underline="hover">
                 info@dep-party.com
