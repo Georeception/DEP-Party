@@ -601,15 +601,15 @@ const JoinUs = () => {
           email: membershipData.email,
           amount: selectedAmount * 100,
           currency: 'KES',
-          callback: async (response) => {
-            try {
-              await verifyPayment(response.reference);
-            } catch (error) {
-              console.error('Error verifying Paystack membership payment:', error);
-              setError(error.response?.data?.detail || 'Payment was received, but could not be verified yet. Retry verification to complete your application.');
-            } finally {
-              setIsSubmitting(false);
-            }
+          callback: (response) => {
+            verifyPayment(response.reference)
+              .catch((error) => {
+                console.error('Error verifying Paystack membership payment:', error);
+                setError(error.response?.data?.detail || 'Payment was received, but could not be verified yet. Retry verification to complete your application.');
+              })
+              .finally(() => {
+                setIsSubmitting(false);
+              });
           },
           onClose: () => {
             setIsSubmitting(false);
