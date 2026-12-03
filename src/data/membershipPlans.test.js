@@ -21,8 +21,8 @@ describe('membership plans', () => {
     expect(getMembershipAmount(governor, 'youth_pwd')).toBe(25000);
   });
 
-  test('keeps registration free through 30 November in Nairobi time', () => {
-    expect(isFreeRegistrationPeriod(new Date('2026-11-30T20:59:59.000Z'))).toBe(true);
-    expect(isFreeRegistrationPeriod(new Date('2026-11-30T21:00:00.000Z'))).toBe(false);
+  test('keeps registration free through 31 December in Nairobi time', () => {
+    expect(isFreeRegistrationPeriod(new Date('2026-12-31T20:59:59.000Z'))).toBe(true);
+    expect(isFreeRegistrationPeriod(new Date('2026-12-31T21:00:00.000Z'))).toBe(false);
   });
 });

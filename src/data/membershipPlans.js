@@ -1,4 +1,4 @@
-export const FREE_REGISTRATION_END = '2026-11-30';
+export const FREE_REGISTRATION_END = '2026-12-31';
 
 export const membershipCategories = [
   { id: 'general', label: 'General' },

@@ -58,7 +58,7 @@ const MembershipPlans = () => {
           </Typography>
           <Typography sx={{ color: 'rgba(255,255,255,0.82)', fontSize: { xs: '1rem', md: '1.1rem' } }}>
             Choose the membership that reflects how you want to serve. Registration is free for every plan
-            through 30 November 2026.
+            through 31 December 2026.
           </Typography>
         </Box>
 
@@ -134,7 +134,7 @@ const MembershipPlans = () => {
                             FREE
                           </Typography>
                           <Typography variant="caption" color="text.secondary">
-                            {amount === 0 ? 'This plan remains free' : `valid until 30th nov 2026`}
+                            {amount === 0 ? 'This plan remains free' : `valid until 31st Dec 2026`}
                           </Typography>
                         </>
                       ) : (
@@ -175,7 +175,7 @@ const MembershipPlans = () => {
         }}>
           <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.9)' }}>
             {registrationIsFree
-              ? 'No payment is needed before the deadline. Paystack checkout will be used for plans with a fee until 30th nov 2026.'
+              ? 'No payment is needed before the deadline. Paystack checkout will be used for plans with a fee until 31st Dec 2026.'
               : 'Secure Paystack checkout is available for plans with a fee.'}
           </Typography>
           <Button

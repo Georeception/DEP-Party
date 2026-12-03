@@ -645,11 +645,11 @@ const JoinUs = () => {
               color: 'success.dark',
             }}>
               <Typography variant="h6" sx={{ mb: 0.5 }}>
-                {registrationIsFree ? 'Register for free until 30 November 2026' : 'Registration is open'}
+                {registrationIsFree ? 'Register for free until 31 December 2026' : 'Registration is open'}
               </Typography>
               <Typography variant="body2">
                 {registrationIsFree
-                  ? 'Every plan is free during the registration period. Paid plans will continue through Paystack checkout until 30th nov 2026.'
+                  ? 'Every plan is free during the registration period. Paid plans will continue through Paystack checkout until 31st Dec 2026.'
                   : 'Choose a plan to see the fee and complete your application securely.'}
               </Typography>
             </Box>
@@ -710,7 +710,7 @@ const JoinUs = () => {
                               <>
                                 <Chip size="small" color="success" label="FREE REGISTRATION" sx={{ mb: 0.75, fontWeight: 800 }} />
                                 <Typography variant="body2" color="text.secondary">
-                                  {amount === 0 ? 'This plan remains free' : `valid until 30th nov 2026`}
+                                  {amount === 0 ? 'This plan remains free' : `valid until 31st Dec 2026`}
                                 </Typography>
                               </>
                             ) : (
@@ -1493,7 +1493,7 @@ const JoinUs = () => {
           <Typography variant="body1">
             {selectedAmount === 0
               ? 'Your membership is free. Submit your application to join.'
-              : 'Your registration is free through 30 November 2026. Submit your application to join now.'}
+              : 'Your registration is free through 31 December 2026. Submit your application to join now.'}
           </Typography>
         </Box>
       );
