@@ -6,10 +6,7 @@ import {
   Container, 
   Box,
   Button,
-  Stack,
-  Menu,
   MenuItem,
-  Fade,
   IconButton,
   Drawer,
   List,
@@ -83,9 +80,12 @@ const StyledMenuItem = styled(MenuItem)(({ theme }) => ({
     backgroundColor: '#f5f6f2',
     color: theme.palette.primary.dark,
   },
-  minWidth: '200px',
+  width: '100%',
+  minWidth: '220px',
+  minHeight: '48px',
+  padding: '15px 24px',
   color: '#1d2922',
-  transition: 'all 0.2s ease',
+  transition: 'background-color 180ms ease, color 180ms ease',
 }));
 
 const JoinButton = styled(Button)(({ theme }) => ({
@@ -111,11 +111,11 @@ const Header = () => {
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const [anchorEl, setAnchorEl] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const open = Boolean(anchorEl);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [resourceCenterOpen, setResourceCenterOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -133,12 +133,8 @@ const Header = () => {
     navigate('/');
   };
 
-  const handleMouseEnter = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
   const handleClose = () => {
-    setAnchorEl(null);
+    setActiveMenu(null);
   };
 
   const handleMenuItemClick = (path) => {
@@ -159,63 +155,71 @@ const Header = () => {
     { label: 'Election Integrity', path: '/election-integrity' },
   ];
 
+  const resourceCenterMenuItems = [
+    { label: 'Financial Accounts', path: '/resource-center/financial-accounts' },
+    { label: 'Donations', path: '/resource-center/donations' },
+    { label: 'Harambees', path: '/resource-center/harambees' },
+    { label: 'Self Donations', path: '/resource-center/self-donations' },
+  ];
+
   const navItems = [
     { label: 'HOME', path: '/' },
-    { label: 'ABOUT', path: null, isMenu: true },
+    { label: 'ABOUT', path: null, isMenu: true, menuName: 'about' },
+    { label: 'RESOURCE CENTER', path: null, isMenu: true, menuName: 'resource-center' },
     { label: 'NEWS', path: '/news' },
     { label: 'EVENTS', path: '/events' },
     { label: 'GALLERY', path: '/about/gallery' },
-    { label: 'DONATE', path: '/donate' },
     { label: 'SHOP', path: '/shop' },
     { label: 'CONTACT', path: '/contact' },
   ];
+
+  const renderDrawerMenu = (item, items, isExpanded, onToggle) => (
+    <React.Fragment key={item.label}>
+      <ListItem
+        onClick={onToggle}
+        aria-expanded={isExpanded}
+        sx={{
+          cursor: 'pointer',
+          minHeight: 48,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          '&:hover': { backgroundColor: '#f5f6f2' },
+        }}
+      >
+        <ListItemText primary={item.label} />
+        <ArrowDropDownIcon sx={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: '0.2s' }} />
+      </ListItem>
+      {isExpanded && (
+        <List component="div" disablePadding>
+          {items.map((menuItem) => (
+            <ListItem
+              key={menuItem.path}
+              onClick={() => handleMenuItemClick(menuItem.path)}
+              sx={{
+                pl: 4,
+                cursor: 'pointer',
+                minHeight: 48,
+                '&:hover': { backgroundColor: '#f5f6f2' },
+              }}
+            >
+              <ListItemText primary={menuItem.label} />
+            </ListItem>
+          ))}
+        </List>
+      )}
+    </React.Fragment>
+  );
 
   const drawer = (
     <Box sx={{ textAlign: 'left', px: 1 }}>
       <List>
         {navItems.map((item) => {
-          if (item.isMenu) {
-            return (
-              <React.Fragment key={item.label}>
-                <ListItem
-                  onClick={() => setAboutOpen((prev) => !prev)}
-                  aria-expanded={aboutOpen}
-                  sx={{
-                    cursor: 'pointer',
-                    minHeight: 48,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    '&:hover': {
-                      backgroundColor: '#f5f6f2',
-                    },
-                  }}
-                >
-                  <ListItemText primary={item.label} />
-                  <ArrowDropDownIcon sx={{ transform: aboutOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: '0.2s' }} />
-                </ListItem>
-                {aboutOpen && (
-                  <List component="div" disablePadding>
-                    {aboutMenuItems.map((aboutItem) => (
-                      <ListItem
-                        key={aboutItem.path}
-                        onClick={() => handleMenuItemClick(aboutItem.path)}
-                        sx={{
-                          pl: 4,
-                          cursor: 'pointer',
-                          minHeight: 48,
-                          '&:hover': {
-                            backgroundColor: '#f5f6f2',
-                          },
-                        }}
-                      >
-                        <ListItemText primary={aboutItem.label} />
-                      </ListItem>
-                    ))}
-                  </List>
-                )}
-              </React.Fragment>
-            );
+          if (item.menuName === 'about') {
+            return renderDrawerMenu(item, aboutMenuItems, aboutOpen, () => setAboutOpen((prev) => !prev));
+          }
+          if (item.menuName === 'resource-center') {
+            return renderDrawerMenu(item, resourceCenterMenuItems, resourceCenterOpen, () => setResourceCenterOpen((prev) => !prev));
           }
           return (
             <ListItem
@@ -296,11 +300,11 @@ const Header = () => {
           <Toolbar 
             sx={{ 
               height: '80px', 
-              justifyContent: 'space-between',
+              justifyContent: { xs: 'space-between', md: 'center' },
               alignItems: 'center',
               px: { xs: 1, md: 2 },
               minWidth: 0,
-              overflow: 'hidden',
+              overflow: 'visible',
             }}
           >
             {isMobile ? (
@@ -328,70 +332,69 @@ const Header = () => {
                   sx={{
                     display: 'flex',
                     alignItems: 'center',
-                    flex: 1,
-                    justifyContent: 'flex-start',
-                    gap: 2,
-                    flexWrap: 'nowrap',
-                    minWidth: 0,
-                  }}
-                >
-                  {navItems.slice(0, 4).map((item) => (
-                    item.isMenu ? (
-                      <NavButton
-                        key={item.label}
-                        aria-controls={open ? 'about-menu' : undefined}
-                        aria-haspopup="true"
-                        aria-expanded={open ? 'true' : undefined}
-                        onMouseEnter={handleMouseEnter}
-                      >
-                        {item.label}
-                      </NavButton>
-                    ) : (
-                      <NavButton
-                        key={item.label}
-                        component={Link}
-                        to={item.path}
-                      >
-                        {item.label}
-                      </NavButton>
-                    )
-                  ))}
-                </Box>
-
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    flex: 1,
                     justifyContent: 'center',
-                    minWidth: 0,
-                  }}
-                >
-                  {/* Placeholder for the logo */}
-                </Box>
-
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    flex: 1,
-                    justifyContent: 'flex-end',
-                    gap: 2,
+                    gap: 0,
                     flexWrap: 'nowrap',
+                    width: '100%',
                     minWidth: 0,
                   }}
                 >
-                  {navItems.slice(4).map((item) => (
+                  {navItems.map((item) => (
                     item.isMenu ? (
-                      <NavButton
+                      <Box
                         key={item.label}
-                        aria-controls={open ? 'about-menu' : undefined}
-                        aria-haspopup="true"
-                        aria-expanded={open ? 'true' : undefined}
-                        onMouseEnter={handleMouseEnter}
+                        onMouseEnter={() => setActiveMenu(item.menuName)}
+                        onMouseLeave={handleClose}
+                        sx={{
+                          position: 'relative',
+                          display: 'flex',
+                          alignItems: 'center',
+                        }}
                       >
-                        {item.label}
-                      </NavButton>
+                        <NavButton
+                          id={`${item.menuName}-button`}
+                          aria-controls={`${item.menuName}-menu`}
+                          aria-haspopup="true"
+                          aria-expanded={activeMenu === item.menuName}
+                          onClick={() => setActiveMenu(item.menuName)}
+                          endIcon={<ArrowDropDownIcon fontSize="small" />}
+                        >
+                          {item.label}
+                        </NavButton>
+                        <Box
+                          id={`${item.menuName}-menu`}
+                          role="menu"
+                          aria-labelledby={`${item.menuName}-button`}
+                          aria-hidden={activeMenu !== item.menuName}
+                          sx={{
+                            position: 'absolute',
+                            top: 'calc(100% - 1px)',
+                            left: 0,
+                            zIndex: theme.zIndex.modal,
+                            minWidth: '220px',
+                            py: 0,
+                            backgroundColor: '#ffffff',
+                            boxShadow: '0 2px 5px rgba(0, 0, 0, 0.1)',
+                            opacity: activeMenu === item.menuName ? 1 : 0,
+                            visibility: activeMenu === item.menuName ? 'visible' : 'hidden',
+                            pointerEvents: activeMenu === item.menuName ? 'auto' : 'none',
+                            transform: activeMenu === item.menuName ? 'translateY(0)' : 'translateY(-4px)',
+                            transition: activeMenu === item.menuName
+                              ? 'opacity 180ms ease, transform 180ms ease, visibility 0s'
+                              : 'opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms',
+                          }}
+                        >
+                          {(item.menuName === 'resource-center' ? resourceCenterMenuItems : aboutMenuItems).map((menuItem) => (
+                            <StyledMenuItem
+                              key={menuItem.path}
+                              role="menuitem"
+                              onClick={() => handleMenuItemClick(menuItem.path)}
+                            >
+                              {menuItem.label}
+                            </StyledMenuItem>
+                          ))}
+                        </Box>
+                      </Box>
                     ) : (
                       <NavButton
                         key={item.label}
@@ -406,6 +409,7 @@ const Header = () => {
                     component={Link}
                     to="/volunteer"
                     startIcon={<PersonAddIcon />}
+                    sx={{ ml: 1 }}
                   >
                     JOIN
                   </JoinButton>
@@ -445,40 +449,6 @@ const Header = () => {
         </Drawer>
       </Box>
 
-      <Menu
-        id="about-menu"
-        anchorEl={anchorEl}
-        open={open}
-        onClose={handleClose}
-        MenuListProps={{
-          onMouseLeave: handleClose,
-          'aria-labelledby': 'about-button',
-        }}
-        TransitionComponent={Fade}
-        sx={{
-          mt: scrolled ? '0' : '1px',
-          '& .MuiPaper-root': {
-            backgroundColor: '#ffffff',
-            borderRadius: 4,
-            borderTop: '3px solid #f1cf32',
-            boxShadow: '0 12px 28px rgba(16, 59, 41, 0.16)',
-          }
-        }}
-      >
-        {aboutMenuItems.map((item) => (
-          <StyledMenuItem 
-            key={item.path}
-            onClick={() => handleMenuItemClick(item.path)}
-            sx={{
-              '&:hover': {
-                backgroundColor: '#f5f6f2',
-              }
-            }}
-          >
-            {item.label}
-          </StyledMenuItem>
-        ))}
-      </Menu>
     </Box>
   );
 };

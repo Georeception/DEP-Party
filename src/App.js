@@ -30,6 +30,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import DashboardPage from './pages/DashboardPage';
 import VerifyNewsletter from './pages/VerifyNewsletter';
+import ResourceCenter from './pages/ResourceCenter';
 
 // Create a wrapper component to use useAuth hook
 const AppContent = () => {
@@ -60,7 +61,11 @@ const AppContent = () => {
                 <Route path="/take-action" element={<TakeAction />} />
                 <Route path="/contribute" element={<Contribute />} />
                 <Route path="/volunteer" element={<JoinUs />} />
-                <Route path="/donate" element={<Donate />} />
+                <Route path="/resource-center/financial-accounts" element={<ResourceCenter section="financial-accounts" />} />
+                <Route path="/resource-center/donations" element={<Donate />} />
+                <Route path="/resource-center/harambees" element={<ResourceCenter section="harambees" />} />
+                <Route path="/resource-center/self-donations" element={<ResourceCenter section="self-donations" />} />
+                <Route path="/donate" element={<Navigate to="/resource-center/donations" replace />} />
                 <Route path="/shop" element={<Shop />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/login" element={<Login />} />

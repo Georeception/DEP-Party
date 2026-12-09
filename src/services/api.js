@@ -362,6 +362,14 @@ export const galleryApi = {
     }
 };
 
+export const resourceCenterApi = {
+    getFinancialDocuments: async () => {
+        const response = await api.get('/financial-documents/');
+        const data = response.data;
+        return Array.isArray(data) ? data : data?.results || [];
+    }
+};
+
 // Leadership API
 export const leadershipApi = {
     getAll: async ({ fetchAll = false } = {}) => {
