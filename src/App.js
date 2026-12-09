@@ -61,7 +61,7 @@ const AppContent = () => {
                 <Route path="/take-action" element={<TakeAction />} />
                 <Route path="/contribute" element={<Contribute />} />
                 <Route path="/volunteer" element={<JoinUs />} />
-                <Route path="/resource-center/financial-accounts" element={<ResourceCenter section="financial-accounts" />} />
+                <Route path="/resource-center/financials" element={<ResourceCenter section="financial-accounts" />} />
                 <Route path="/resource-center/donations" element={<Donate />} />
                 <Route path="/resource-center/harambees" element={<ResourceCenter section="harambees" />} />
                 <Route path="/resource-center/self-donations" element={<ResourceCenter section="self-donations" />} />

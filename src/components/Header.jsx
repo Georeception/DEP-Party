@@ -156,7 +156,7 @@ const Header = () => {
   ];
 
   const resourceCenterMenuItems = [
-    { label: 'Financial Accounts', path: '/resource-center/financial-accounts' },
+    { label: 'Financial Accounts', path: '/resource-center/financials' },
     { label: 'Donations', path: '/resource-center/donations' },
     { label: 'Harambees', path: '/resource-center/harambees' },
     { label: 'Self Donations', path: '/resource-center/self-donations' },
